@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="description" content="Free Auto Loan Calculator to estimate monthly car payments, total interest, and amortization with down payment and sales tax.">
+    <meta name="keywords" content="auto loan calculator, car loan calculator, monthly payments, vehicle financing, amortization schedule">
+    <meta name="author" content="Auto Loan Calculator">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yourdomain.com/auto-loan-calculator">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="shortcut icon" href="favicon.ico">
+    <title>Auto Loan Calculator - Free Car Loan Payment Estimator</title>
+
+    <meta property="og:title" content="Auto Loan Calculator - Free Car Loan Payment Estimator">
+    <meta property="og:description" content="Estimate your monthly auto loan payments instantly with down payment, interest rate, loan term, and sales tax.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com/auto-loan-calculator">
+    <meta property="og:site_name" content="Auto Loan Calculator">
+    <meta property="og:image" content="https://yourdomain.com/car-loan-og.jpg">
+    <meta property="og:image:alt" content="Auto Loan Calculator preview">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Auto Loan Calculator",
+      "url": "https://yourdomain.com/auto-loan-calculator",
+      "description": "Free auto loan calculator that estimates monthly payments, total interest, and amortization schedule.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Auto Loan Calculator"
+      }
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --text: #1e2937;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #f8fafc, #ffffff 45%, #e2e8f0 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 25% 15%, rgba(37, 99, 235, 0.14), transparent 18%),
+                        radial-gradient(circle at 80% 90%, rgba(59, 130, 246, 0.1), transparent 20%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        nav {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #475569;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--primary-dark);
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+            position: relative;
+        }
+
+        h1,
+        h2,
+        h3 {
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 3vw, 3.4rem);
+            margin-bottom: 0.75rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: 1.1rem;
+            max-width: 740px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .calculator {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2rem;
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        .inputs {
+            display: grid;
+            gap: 1.35rem;
+        }
+
+        .input-group {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        label {
+            font-weight: 600;
+            color: #334155;
+            font-size: 1rem;
+        }
+
+        .slider-container {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 0.95rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #f8fafc;
+            color: var(--text);
+            font-size: 1rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input[type="number"]:focus,
+        input[type="range"]:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+            border-color: var(--primary);
+        }
+
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 1.8rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover,
+        button:focus-visible {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
+        }
+
+        .results {
+            background: var(--surface-alt);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .section-heading {
+            font-size: clamp(1.35rem, 1.8vw, 1.8rem);
+            margin-bottom: 0.8rem;
+            color: #0f172a;
+        }
+
+        .big-result {
+            background: var(--surface);
+            padding: 1.5rem 1.4rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(37, 99, 235, 0.12);
+        }
+
+        .big-result .label {
+            display: block;
+            color: var(--muted);
+            margin-bottom: 0.45rem;
+            font-size: 0.95rem;
+        }
+
+        .big-result .value {
+            font-size: clamp(2rem, 3vw, 3rem);
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .result-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .result-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            text-align: right;
+        }
+
+        .amortization {
+            margin-top: 3rem;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 1rem 1rem;
+            text-align: right;
+            font-size: 0.98rem;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #334155;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tr td:first-child,
+        tr th:first-child {
+            text-align: left;
+        }
+
+        .info-grid,
+        .faq {
+            margin-top: 2.5rem;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .info-grid {
+            padding: 1.75rem;
+            background: rgba(255,255,255,0.85);
+            border-radius: var(--radius);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .faq-item {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 1.2rem 1.3rem;
+            border: 1px solid rgba(226, 232, 240, 0.95);
+        }
+
+        .faq-item summary {
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item p {
+            margin-top: 0.75rem;
+            color: #475569;
+            line-height: 1.75;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 900px) {
+            .calculator {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            nav {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .calculator {
+                padding: 1.4rem;
+            }
+
+            .button-row {
+                justify-content: stretch;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🚗 LoanCalc</div>
+            <div class="nav-links">
+                <a href="#how">How it Works</a>
+                <a href="#faq">FAQ</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-copy">
+            <h1>Auto Loan Calculator</h1>
+            <p class="subtitle">Estimate your monthly car payment, total interest, and amortization schedule with down payment and sales tax in one easy tool.</p>
+        </section>
+
+        <section class="calculator" aria-label="Auto loan calculator">
+            <div class="inputs">
+                <div class="input-group">
+                    <label for="vehiclePrice">Vehicle Price ($)</label>
+                    <div class="slider-container">
+                        <input type="range" id="vehiclePriceSlider" min="5000" max="100000" step="100" value="35000" aria-labelledby="vehiclePrice">
+                        <input type="number" id="vehiclePrice" min="5000" max="100000" value="35000" inputmode="numeric">
+                    </div>
+                    <div class="range-labels"><span>$5,000</span><span>$100,000</span></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="downPayment">Down Payment ($)</label>
+                    <div class="slider-container">
+                        <input type="range" id="downPaymentSlider" min="0" max="50000" step="100" value="7000" aria-labelledby="downPayment">
+                        <input type="number" id="downPayment" min="0" max="50000" value="7000" inputmode="numeric">
+                    </div>
+                    <div class="range-labels"><span>$0</span><span>$50,000</span></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="interestRate">Annual Interest Rate (%)</label>
+                    <div class="slider-container">
+                        <input type="range" id="interestRateSlider" min="0" max="20" step="0.1" value="5.5" aria-labelledby="interestRate">
+                        <input type="number" id="interestRate" min="0" max="20" step="0.1" value="5.5" inputmode="decimal">
+                    </div>
+                    <div class="range-labels"><span>0%</span><span>20%</span></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="loanTerm">Loan Term (months)</label>
+                    <div class="slider-container">
+                        <input type="range" id="loanTermSlider" min="12" max="84" step="6" value="60" aria-labelledby="loanTerm">
+                        <input type="number" id="loanTerm" min="12" max="84" step="6" value="60" inputmode="numeric">
+                    </div>
+                    <div class="range-labels"><span>12</span><span>84</span></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="salesTax">Sales Tax (%)</label>
+                    <div class="slider-container">
+                        <input type="range" id="salesTaxSlider" min="0" max="12" step="0.1" value="7" aria-labelledby="salesTax">
+                        <input type="number" id="salesTax" min="0" max="12" step="0.1" value="7" inputmode="decimal">
+                    </div>
+                    <div class="range-labels"><span>0%</span><span>12%</span></div>
+                </div>
+
+                <div class="button-row">
+                    <button type="button" onclick="calculateLoan()">Calculate</button>
+                </div>
+            </div>
+
+            <aside class="results" aria-label="Loan summary results">
+                <h2 class="section-heading">Loan Summary</h2>
+                <div class="big-result">
+                    <span class="label">Monthly Payment</span>
+                    <strong id="monthlyPayment" class="value">$0</strong>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Loan Amount</span>
+                    <span id="loanAmount" class="result-value">$0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Total Interest</span>
+                    <span id="totalInterest" class="result-value">$0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Total Payments</span>
+                    <span id="totalPayments" class="result-value">$0</span>
+                </div>
+            </aside>
+        </section>
+
+        <section class="amortization" aria-labelledby="scheduleHeading">
+            <h2 id="scheduleHeading" class="section-heading">Amortization Schedule (First 12 Months)</h2>
+            <div class="table-wrap">
+                <table id="amortizationTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">Month</th>
+                            <th scope="col">Payment</th>
+                            <th scope="col">Principal</th>
+                            <th scope="col">Interest</th>
+                            <th scope="col">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="how" class="info-grid">
+            <h2 class="section-heading">How Our Auto Loan Calculator Works</h2>
+            <p>This calculator estimates your monthly car payment by combining the financed amount with sales tax, subtracting your down payment, and applying the loan rate over the selected term.</p>
+            <ul>
+                <li>Enter the vehicle price and down payment.</li>
+                <li>Adjust interest rate, loan term, and sales tax.</li>
+                <li>Review monthly payment, total interest, and a 12-month amortization preview.</li>
+            </ul>
+        </section>
+
+        <section id="faq" class="faq">
+            <h2 class="section-heading">Frequently Asked Questions</h2>
+            <details class="faq-item">
+                <summary>Does the calculator include sales tax in the loan amount?</summary>
+                <p>Yes. Sales tax is applied to the financed amount (vehicle price minus down payment) and added to the loan amount for the payment estimate.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Can I use any loan term?</summary>
+                <p>The calculator supports terms between 12 and 84 months, covering the most common auto financing options.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Are these estimates guaranteed?</summary>
+                <p>This tool provides estimates for planning only. Actual loan terms depend on lender approval, credit score, and fees.</p>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Auto Loan Calculator. For educational purposes only.</p>
+    </footer>
+
+    <script>
+        function syncInputs() {
+            const fields = [
+                { slider: 'vehiclePriceSlider', input: 'vehiclePrice' },
+                { slider: 'downPaymentSlider', input: 'downPayment' },
+                { slider: 'interestRateSlider', input: 'interestRate' },
+                { slider: 'loanTermSlider', input: 'loanTerm' },
+                { slider: 'salesTaxSlider', input: 'salesTax' }
+            ];
+
+            fields.forEach(({ slider, input }) => {
+                const sliderEl = document.getElementById(slider);
+                const inputEl = document.getElementById(input);
+
+                if (sliderEl && inputEl) {
+                    sliderEl.addEventListener('input', () => {
+                        inputEl.value = sliderEl.value;
+                        calculateLoan();
+                    });
+
+                    inputEl.addEventListener('input', () => {
+                        if (inputEl.validity.valid) {
+                            sliderEl.value = inputEl.value;
+                            calculateLoan();
+                        }
+                    });
+                }
+            });
+        }
+
+        function calculateLoan() {
+            const vehiclePrice = parseFloat(document.getElementById('vehiclePrice').value) || 0;
+            const downPayment = parseFloat(document.getElementById('downPayment').value) || 0;
+            const annualRate = parseFloat(document.getElementById('interestRate').value) || 0;
+            const termMonths = parseInt(document.getElementById('loanTerm').value, 10) || 60;
+            const salesTaxRate = parseFloat(document.getElementById('salesTax').value) || 0;
+
+            const taxableAmount = Math.max(vehiclePrice - downPayment, 0);
+            const salesTax = taxableAmount * (salesTaxRate / 100);
+            const loanAmount = taxableAmount + salesTax;
+
+            const monthlyRate = annualRate / 100 / 12;
+            let monthlyPayment = 0;
+
+            if (termMonths > 0) {
+                if (monthlyRate > 0) {
+                    monthlyPayment = loanAmount *
+                        (monthlyRate * Math.pow(1 + monthlyRate, termMonths)) /
+                        (Math.pow(1 + monthlyRate, termMonths) - 1);
+                } else {
+                    monthlyPayment = loanAmount / termMonths;
+                }
+            }
+
+            const totalPayments = monthlyPayment * termMonths;
+            const totalInterest = totalPayments - loanAmount;
+
+            document.getElementById('monthlyPayment').textContent = '$' + monthlyPayment.toFixed(2);
+            document.getElementById('loanAmount').textContent = '$' + loanAmount.toFixed(2);
+            document.getElementById('totalInterest').textContent = '$' + totalInterest.toFixed(2);
+            document.getElementById('totalPayments').textContent = '$' + totalPayments.toFixed(2);
+
+            generateAmortizationTable(loanAmount, monthlyRate, monthlyPayment, termMonths);
+        }
+
+        function generateAmortizationTable(loanAmount, monthlyRate, monthlyPayment, termMonths) {
+            const tbody = document.querySelector('#amortizationTable tbody');
+            tbody.innerHTML = '';
+            let balance = loanAmount;
+            const monthsToShow = Math.min(12, termMonths);
+
+            for (let month = 1; month <= monthsToShow; month++) {
+                const interest = balance * monthlyRate;
+                const principal = Math.min(monthlyPayment - interest, balance);
+                balance = Math.max(balance - principal, 0);
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${month}</td>
+                    <td>$${monthlyPayment.toFixed(2)}</td>
+                    <td>$${principal.toFixed(2)}</td>
+                    <td>$${interest.toFixed(2)}</td>
+                    <td>$${balance.toFixed(2)}</td>
+                `;
+                tbody.appendChild(row);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            syncInputs();
+            calculateLoan();
+        });
+    </script>
+</body>
+</html>
